@@ -1,0 +1,106 @@
+/* The detail pages: a short answer first, the parts of ConForge AI as a map, then topics, questions, and terms.
+   Same palette, type, and violet line as the rest of the site. */
+.kick{ display:block; margin-bottom:.7em; font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; line-height:1.2; color:#B09AEE }
+.eyebrow{ font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#B09AEE; margin-bottom:14px }
+
+/* in short: the answer, and the facts a reader or an assistant can quote */
+.brief .answer{ display:grid; gap:16px }
+.brief .answer .lead{ color:#fff }
+.brief .answer .lead+.lead{ color:var(--t2) }
+.facts{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; margin:clamp(40px,7vh,80px) 0 0; background:rgba(176,154,238,.18); border:1px solid rgba(176,154,238,.18); border-radius:6px; overflow:hidden }
+.facts div{ padding:20px 22px 22px; background:var(--bg) }
+.facts dt{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--t3); margin-bottom:8px }
+.facts dd{ margin:0; font-size:clamp(15px,1.05vw,27px); line-height:1.45; color:#fff }
+
+/* the map: the ConForge AI mark, and a line of light to each of the three parts */
+.map .tree{ margin-top:clamp(40px,7vh,80px) }
+.map .root{ display:flex; justify-content:center }
+.map .root img{ width:min(560px,70vw); height:auto; filter:drop-shadow(0 0 28px rgba(137,96,255,.35)) }
+.map .links{ display:block; width:100%; height:110px; margin-top:28px; overflow:visible }
+.map .links path{ fill:none; stroke:rgba(176,154,238,.35); stroke-width:1.5; vector-effect:non-scaling-stroke }
+@supports(stroke-dashoffset:0){ .map .links path{ stroke:#B09AEE; stroke-dasharray:6 10; animation:flow 2.4s linear infinite; filter:drop-shadow(0 0 4px rgba(137,96,255,.9)) } }
+@keyframes flow{ to{ stroke-dashoffset:-32 } }
+.map .kids{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,51px) }
+.map .kids a{ position:relative; display:flex; flex-direction:column; gap:12px; height:100%; padding:clamp(22px,2vw,51px); border-radius:6px; background:linear-gradient(160deg,rgba(20,14,44,.9),rgba(6,5,12,.92)); box-shadow:inset 0 0 0 1px rgba(176,154,238,.28),0 0 40px rgba(89,41,214,.12); transition:transform .4s var(--e),box-shadow .4s }
+.map .kids a:hover,.map .kids a:focus-visible{ transform:translateY(-4px); box-shadow:inset 0 0 0 1px rgba(201,184,255,.7),0 0 50px rgba(109,63,230,.35) }
+.map .k{ font-size:13px; font-weight:800; letter-spacing:.16em; color:#B09AEE }
+.map h3{ font-size:clamp(22px,1.7vw,44px); line-height:1.2; letter-spacing:-.02em; color:#fff }
+.map .lv{ height:clamp(28px,2.3vw,59px); width:auto; align-self:flex-start }
+.map .kids p{ color:var(--t2); flex:1 }
+.map .go{ font-size:15px; font-weight:700; color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.35); text-underline-offset:5px }
+
+/* topics: the kinds of work, as tiles */
+.tiles{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.4vw,36px); margin-top:clamp(40px,7vh,80px) }
+.tiles li{ padding:clamp(22px,2vw,51px); border-radius:6px; background:rgba(255,255,255,.03); box-shadow:inset 0 0 0 1px rgba(255,255,255,.10) }
+.tiles h3{ color:#fff; margin-bottom:10px }
+.tiles p{ color:var(--t2) }
+
+/* questions: each opens in place, the answer is in the page either way */
+.qs{ margin-top:clamp(40px,7vh,80px); border-top:1px solid var(--hair) }
+.q{ border-bottom:1px solid var(--hair) }
+.q summary{ list-style:none; display:flex; align-items:center; gap:24px; padding:24px 0; cursor:pointer }
+.q summary::-webkit-details-marker{ display:none }
+.q h3{ flex:1; font-size:clamp(19px,1.5vw,38px); line-height:1.3; letter-spacing:-.015em; color:#fff; transition:color .25s }
+.q summary:hover h3{ color:#C9B9FF }
+.q .x{ position:relative; width:36px; height:36px; flex:none; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); transition:background .3s,box-shadow .3s }
+.q .x::before,.q .x::after{ content:""; position:absolute; left:50%; top:50%; width:13px; height:1.5px; background:#fff; translate:-50% -50%; transition:rotate .4s var(--e) }
+.q .x::after{ rotate:90deg }
+.q[open] .x{ background:var(--v); box-shadow:none }
+.q[open] .x::after{ rotate:0deg }
+.q .a{ padding:0 0 28px; max-width:52em }
+.q .a p{ font-size:clamp(16px,1.15vw,29px); line-height:1.6; color:var(--t2) }
+.q a,.terms a{ color:#fff; text-decoration:underline; text-decoration-color:rgba(176,154,238,.6); text-underline-offset:4px }
+.q a:hover{ text-decoration-color:#fff }
+.q summary:focus-visible{ outline:2px solid #B09AEE; outline-offset:4px; border-radius:4px }
+
+/* terms */
+.terms{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(24px,4vw,102px); margin-top:clamp(40px,7vh,80px) }
+.terms div{ padding:22px 0; border-top:1px solid var(--hair) }
+.terms dt{ font-size:clamp(17px,1.25vw,32px); font-weight:600; color:#fff; margin-bottom:6px }
+.terms dd{ margin:0; color:var(--t2); line-height:1.55 }
+
+@media(max-width:1100px){ .facts{ grid-template-columns:repeat(2,minmax(0,1fr)) } .facts div:last-child{ grid-column:1/-1 } .tiles{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:900px){
+  .map .links{ display:none }
+  .map .kids{ grid-template-columns:1fr; gap:14px; margin-top:28px; padding-left:22px; border-left:1.5px solid rgba(176,154,238,.55) }
+  .map .kids li{ position:relative }
+  .map .kids li::before{ content:""; position:absolute; left:-23px; top:34px; width:22px; height:1.5px; background:rgba(176,154,238,.55) }
+}
+@media(max-width:600px){ .facts,.tiles,.terms{ grid-template-columns:1fr } .q summary{ padding:20px 0 } }
+@media(prefers-reduced-motion:reduce){ .map .links path{ animation:none } }
+.say>.hd{ grid-column:1/7 }
+@media(max-width:900px){ .say>.hd{ grid-column:1/-1 } }
+
+/* About us: the founders, the vision and mission, then how it works */
+.solid#team{ margin-top:0; padding-bottom:clamp(80px,14vh,160px); background:var(--bg) }
+.vm .vmpair{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,2vw,51px); margin-top:clamp(40px,7vh,80px) }
+.vm article{ padding:clamp(26px,3vw,77px); border-radius:6px; background:linear-gradient(160deg,rgba(20,14,44,.85),rgba(6,5,12,.9)); box-shadow:inset 0 0 0 1px rgba(176,154,238,.26),0 0 50px rgba(89,41,214,.12) }
+.vm .say1{ font-size:clamp(21px,1.75vw,45px); line-height:1.35; letter-spacing:-.015em; color:#fff }
+.vm em{ font-style:italic; color:#C9B9FF }
+.howhead{ padding-bottom:clamp(24px,5vh,60px) }
+.howhead .lead{ max-width:34em; margin-top:18px }
+@media(max-width:900px){ .vm .vmpair{ grid-template-columns:1fr } }
+
+/* the first screen of every inside page: words on the left, in the middle of the screen's height */
+.film .open .in{ justify-content:center; padding-top:76px; padding-bottom:0 }
+html:not(.film) .open{ display:flex; flex-direction:column; justify-content:center; min-height:100vh; padding-top:96px; padding-bottom:64px }
+@media(max-width:900px){ .film .open .in{ padding-top:64px } }
+
+/* every section on an inside page is one screen: its content sits in the middle of the screen, so a scroll never stops half in one section and half in the next */
+@media(min-width:901px){
+  .solid{ min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:96px; padding-bottom:72px }
+  .solid+.solid,.plan+.solid{ padding-top:96px }
+  .solid.faq,.solid.open-roles{ justify-content:flex-start; padding-top:120px }
+}
+/* the founders: words, then the two founders, in three even columns, all on one screen */
+.solid#team{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:40px 24px; align-items:center; align-content:center; padding-bottom:72px }
+.solid#team .say{ grid-column:1/5; position:static; align-self:center }
+.solid#team figure{ grid-column:span 4; align-self:center }
+.solid#team .ph{ aspect-ratio:auto; height:min(46vh,30vw) }
+.solid#team figure::before{ aspect-ratio:auto; height:min(46vh,30vw) }
+.solid#team h3{ margin-top:16px }
+.solid#team figcaption .body{ margin:10px 0 6px }
+@media(max-width:900px){ .solid#team{ grid-template-columns:1fr 1fr } .solid#team .say{ grid-column:1/-1 } .solid#team figure{ grid-column:span 1 } .solid#team .ph,.solid#team figure::before{ height:auto; aspect-ratio:10/11 } }
+@media(max-width:520px){ .solid#team figure{ grid-column:1/-1 } }
+.solid#team .say{ display:block } .solid#team .say .lead{ margin-top:20px }
+@media(min-width:901px){ .solid.howhead{ min-height:0; padding-top:120px; padding-bottom:56px } }

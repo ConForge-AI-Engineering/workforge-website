@@ -1,0 +1,33 @@
+// Four kinds of work. The violet line keeps its place on the screen; the world around it changes in one frame.
+import { V, PI, random, at, block, many, bulbs, lights, made, woods, heap } from '../build.js';
+import { THREE, U, clamp, lerp, smooth, span, ease, ink, lamp, mist, spot, line, ground, COLD, WARM } from '../film.js';
+
+const EYE = 1.6, DX = 2.0, DY = 1.05, W1 = [1, .66, .34], W2 = [.80, .88, 1.06];        // the line runs away from the eye along (DX, DY) times the size of each scene
+const CUTS = [7, 7.2775, 7.5125, 7.7475, 8];
+export default function kinds(film) {
+  const k = film.k, look = ink(), neat = ink({ dirt: .15 }), wire = ink({ skin: 'if(vM.z>.9&&vP.y>17.){ M=vec4(.03,.9,0.,0.); }' }), sets = CUTS.slice(0, 4).map(() => new THREE.Group());
+  const run = (s, near = 1.6, far = 400) => line(0, [DX * s, EYE + DY * s, -near * s], [DX * s, EYE + DY * s, -far], 1, 1, 1.4 * s);
+  const cam = (T, i, tall = 0) => { const q = span(T, CUTS[i], CUTS[i + 1]); film.camera([0, EYE, lerp(.0, -.5, q), 0, 0, 30, -.02, -.35], [0, EYE, lerp(0, -.5, q), 0, 0, 26, -.30 + tall, -.30]); };
+  film.build = film.build || []; film.build.push(() => {
+    // 1. a cable-stayed bridge from below, its deck edge carrying the line
+    { wire.u.uThin.value.set(3, .06); const m = k.mesh('bridge', 'body', { look: wire }); m.rotation.y = PI / 2; m.position.set(33.7, 0, -152); sets[0].add(m); }
+    // 3. a process plant behind its pipe rack
+    { const m = k.mesh('plant', 'body', { look }); m.rotation.y = PI / 2; m.position.set(46, 0, -96); sets[2].add(m); const m2 = k.mesh('plant', 'body', { look }); m2.rotation.y = PI / 2; m2.position.set(128, 0, -230); sets[2].add(m2); }
+    // 4. an interchange from underneath
+    { const m = k.mesh('interchange', 'body', { look }); m.rotation.y = PI / 2; m.position.set(19.8, 0, -64); sets[3].add(m); }
+  });
+  // 2. a data hall: one long row of racks, a cable tray above it, a polished floor
+  { const R = random(3), q = []; const far = []; for (let i = 0; i < 44; i++) (i < 9 ? q : far).push(at(DX + .62, 0, -1.2 - i * .66, 1, 1, 1, 0, -PI / 2)); sets[1].add(k.many('s_rack', q, { look: neat }), k.many('s_rackfar', far, { look: neat })); const b = [], c = []; for (const h of [2.62, 2.92]) for (const z of [.0, .34]) b.push(at(DX + .1 + z, h, -20, .025, .05, 48)); for (let i = 0; i < 90; i++) b.push(at(DX + .27, 2.62, 3 - i * .5, .36, .02, .03)); for (let i = 0; i < 20; i++) b.push(at(DX + .27, 3.4, 1 - i * 2.4, .02, 1.6, .02)); for (let i = 0; i < 9; i++) c.push(at(DX + .14 + i * .034, 2.66 + (i % 3) * .02, -20, .024, .024, 48)); sets[1].add(many(block('steel', 235), look, b), many(block('cdark', 235), look, c)); const col = [], beam = []; for (let i = 0; i < 7; i++) for (const x of [-4.4]) { col.push(at(x, 2.4, -4 - i * 7, .5, 4.8, .5)); beam.push(at(x, 4.6, -4 - i * 7, .3, .5, 7)); } sets[1].add(many(block('cdark', 210), neat, [...col, at(-20, 4.95, -20, 60, .2, 60)]), many(block('dark', 200), neat, beam)); const l = []; for (let i = 0; i < 12; i++) l.push([-1.0, 4.1, -2 - i * 4, .16, .05]); const lb = many(block('lamp', 255), (film.hall = ink()), l.map(p => at(p[0], p[1], p[2], .12, .04, 2.6))); film.hall.u.uTint.value.setRGB(.75, .85, 1.05); sets[1].add(lb); }
+  // the pipe rack in front of the plant
+  { const s = 5, x = DX * s, y = EYE + DY * s, f = [], p = [], q = []; for (let i = 0; i < 16; i++) { const z = -6 - i * 9; for (const e of [.5, 7.5]) f.push(at(x + e, y / 2, z, .35, y, .35)); for (const h of [y - .3, y - 2.6]) f.push(at(x + 4, h, z, 7.6, .35, .30)); } const cyl = made(new THREE.CylinderGeometry(.5, .5, 1, 28).rotateX(PI / 2), 'pipe', 235); [[1.3, .62], [2.3, .42], [3.2, .8], [4.4, .5], [5.4, .9], [6.7, .55]].forEach(([e, d], i) => { p.push(at(x + e, y + d / 2 - .1, -70, d, d, 160), at(x + e, y - 2.42 + d * .35, -70, d * .7, d * .7, 160)); }); sets[2].add(many(block('steel', 215), look, f), many(cyl, look, p)); }
+  // the approach to the bridge: a box girder on two piers
+  sets[0].add(many(block('con', 215), look, [at(33.7, 14.55, -20, 13, .5, 64), at(33.7, 13.7, -20, 9.6, 1.4, 64), at(27.4, 15.6, -20, .3, .95, 64), at(40, 15.6, -20, .3, .95, 64), at(33.7, 6.4, -26, 3.2, 13.2, 2.2), at(33.7, 12.9, -26, 9, 1, 2.4)])); { const man = (s, n, x, z, r) => { const m = k.person(n, { look }); m.position.set(x, s === 1 ? 0 : ground(x, z, s ? [.10, 3, 6, 0] : [.06, 1.5, 3, 0]) + .015, z); m.rotation.y = r; sets[s].add(m); }; man(0, 'stand', 7.4, -33, 2.7); man(0, 'point2', 8.5, -33.8, 2.4); man(1, 'tablet', .75, -9.4, 1.9); man(2, 'walk2', 6.2, -30, .4); man(3, 'stand2', 5.2, -26, 2.9); }
+  { const e = k.excavator({ look }); e.g.position.set(-5.2, -.1, -74); e.g.rotation.y = PI + .35; e.set(-.15, .74, -.62, -1.2); sets[0].add(e.g, woods(look, -260, 60, -176, 13, 5), woods(look, -420, 260, -300, 20, 2), heap(look, -13.5, -.3, -76, 6.5, 2.9, 4.5, 4), heap(look, 6, -.4, -120, 14, 3.6, 7, 6)); }
+  sets[2].add(woods(look, -220, 60, -128, 10, 7), heap(look, -15, -.4, -84, 8, 2.6, 5, 8)); sets[3].add(woods(look, -260, 200, -240, 15, 4));
+  const base = { hard: true, sway: .03 }, shots = [
+    { play(T, t) { const w = film.w; cam(T, 0); U.uRough.value.set(.06, 1.5, 3, 0); U.uWet.value.x = .3; U.uWater.value.set(-.05, 1, 0, 0); w.focus = 60; mist(.0058, .012, 420, .6); lamp({ at: [-23, 17, -222], str: 1.15, tight: .74, aim: [.12, -.02, 1], wide: 80 }); film.cast(20, 10, -60, 60, 40, 400); run(13.6, 1.6, 198); } },
+    { play(T, t) { const w = film.w; cam(T, 1); U.uSlab.value.set(1, .10, .42, 1.2); U.uRough.value.set(0, 1, 1, 0); U.uWater.value.set(-.02, .02, 0, 0); w.focus = 9; mist(.016, 0, 70, .3); lamp({ at: [.2, 2.4, -46], str: .060, tight: .74, aim: [0, -.1, 1], wide: 80 }); film.cast(1, 1, -10, 40, 4, 80); for (let i = 0; i < 6; i++) spot(i, [-1.0, 4.0, -3 - i * 7], 2.0, COLD, .55); run(1); } },
+    { play(T, t) { const w = film.w; cam(T, 2); U.uRough.value.set(.10, 3, 6, 0); U.uWater.value.set(-.08, 1, 0, 0); w.focus = 60; mist(.0085, .010, 380, 1); lamp({ at: [-9, 20, -205], str: 1.05, tight: .72, aim: [.12, -.06, 1], wide: 80 }); film.cast(20, 10, -60, 60, 40, 380); spot(0, [34, 26, -88], 9, WARM, 1.6); spot(1, [46, 12, -70], 8, WARM, 1.4); spot(2, [30, 40, -100], 10, COLD, 1.4); run(5); } },
+    { play(T, t) { const w = film.w; cam(T, 3); U.uRough.value.set(.10, 3, 6, 0); U.uWater.value.set(-.08, 1, 0, 0); w.focus = 60; mist(.0058, .012, 420, .6); lamp({ at: [-20, 12, -200], str: 1.1, tight: .74, aim: [.10, -.02, 1], wide: 80 }); film.cast(20, 6, -50, 60, 40, 400); run(6.1); } }];
+  return shots.map((s, i) => ({ ...base, a: CUTS[i], b: CUTS[i + 1], set: sets[i], cut: [i ? 0 : .06, i < 3 ? 0 : .06], play(T, t) { film.kindAt = i; s.play(T, t); } }));
+}

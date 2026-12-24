@@ -1,0 +1,18 @@
+# ConForge AI
+
+> ConForge AI is a construction AI company in Baton Rouge, Louisiana. It is building the intelligence construction runs on: one brain that learns how skilled people plan, decide, and build, and puts that skill to work on every project. It builds for heavy civil works, data centers, industrial projects, and infrastructure.
+
+ConForge AI has three parts. ConForge Super Intelligence carries the thinking into software. Motion Sense Labs carries the doing into machines. Leveraige puts both to work on real projects. People set the goals and approve every plan. The person keeps authorship of what they know, a decision stays attributed to whoever made it, and nothing about how an individual works is reported upward.
+
+## Pages
+
+- [About ConForge AI](how-it-works.html): what ConForge AI is, how it learns construction skill, outcome as a service, and the three parts.
+- [ConForge Super Intelligence](super-intelligence.html): the AI operating system for construction companies. Runs as ConstructionOS; built from Data, Compute, Model, Brain, and Agents; drafts plans, estimates, and schedules for a person to approve.
+- [Motion Sense Labs](motion-sense-labs.html): ConForge AI’s research and development lab for physical AI. It studies and tests site sensing, autonomous equipment, humanoid robots, and drones, because each moves and works differently and needs its own engineering. Research, not products available today.
+- [Careers](careers.html): open roles and how to apply.
+- [Leveraige](https://www.leveraige.biz): specialists who adopt, implement, and run these capabilities on real projects.
+
+## Contact
+
+- ConForge AI LLC, 4750 Sherwood Common Blvd, Baton Rouge, LA 70816
+- admin@conforgeai.com
